@@ -1,0 +1,289 @@
+/* Nehaddy's Basics&Co — styles.css */
+
+@import url("https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=DM+Sans:wght@400;500;700&display=swap");
+
+:root {
+  --blush: #fbf3f4;
+  --rose: #f0d3db;
+  --raspberry: #a12d58;
+  --raspberry-dark: #7f2245;
+  --plum: #2e1b27;
+  --mauve: #6e5a66;
+
+  --font-display: "Bodoni Moda", Georgia, "Times New Roman", serif;
+  --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --radius-arch: 999px 999px 0 0;
+  --radius-button: 999px;
+  --max-width: 68rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--blush);
+  color: var(--plum);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--raspberry);
+}
+
+a:hover {
+  color: var(--raspberry-dark);
+}
+
+:focus-visible {
+  outline: 3px solid var(--raspberry);
+  outline-offset: 3px;
+}
+
+/* ---------- Header ---------- */
+
+header {
+  padding: 2.5rem 1.25rem 0;
+  text-align: center;
+  background: var(--rose);
+}
+
+header h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.9rem, 7vw, 3.5rem);
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+}
+
+header > p {
+  margin: 0.5rem 0 0;
+  color: var(--mauve);
+  font-style: italic;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1.75rem;
+  margin-top: 1.75rem;
+  padding: 0.9rem 0;
+  border-top: 1px solid var(--plum);
+}
+
+nav a {
+  padding: 0.25rem 0;
+  color: var(--plum);
+  font-weight: 500;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+
+nav a:hover {
+  color: var(--raspberry);
+  border-bottom-color: var(--raspberry);
+}
+
+/* ---------- Sections ---------- */
+
+main section {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 4rem 1.25rem;
+  scroll-margin-top: 1rem;
+}
+
+main h2 {
+  margin: 0 0 1rem;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.6rem, 4.5vw, 2.4rem);
+  line-height: 1.2;
+}
+
+main section > p {
+  max-width: 38rem;
+  color: var(--mauve);
+}
+
+#home {
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+  text-align: center;
+}
+
+#home h2 {
+  font-size: clamp(2rem, 6vw, 3.4rem);
+}
+
+#home > p {
+  margin-inline: auto;
+  font-size: 1.15rem;
+}
+
+#about {
+  max-width: 44rem;
+  text-align: center;
+}
+
+#about > p {
+  margin-inline: auto;
+}
+
+#collections > p {
+  margin-bottom: 2.5rem;
+}
+
+/* ---------- Product cards ---------- */
+
+.product-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 2.5rem 1.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.product-card article {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.product-card img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  background: var(--rose);
+  border-radius: var(--radius-arch);
+}
+
+.product-card-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-top: 1.1rem;
+}
+
+.product-card h3 {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.4rem;
+  line-height: 1.25;
+}
+
+.product-card-content p {
+  margin: 0 0 1.25rem;
+  color: var(--mauve);
+  font-size: 0.97rem;
+}
+
+.button {
+  margin-top: auto;
+  padding: 0.6rem 1.25rem;
+  color: var(--blush);
+  background: var(--raspberry);
+  border-radius: var(--radius-button);
+  font-weight: 500;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.button:hover {
+  color: var(--blush);
+  background: var(--raspberry-dark);
+}
+
+/* ---------- Contact ---------- */
+
+#contact {
+  max-width: none;
+  background: var(--plum);
+  color: var(--blush);
+  text-align: center;
+}
+
+#contact h2 {
+  color: var(--blush);
+}
+
+#contact address {
+  font-style: normal;
+}
+
+#contact address p {
+  margin: 0.4rem 0;
+}
+
+#contact a {
+  color: var(--rose);
+}
+
+#contact a:hover {
+  color: #ffffff;
+}
+
+#contact :focus-visible {
+  outline-color: var(--rose);
+}
+
+/* ---------- Footer ---------- */
+
+footer {
+  padding: 1.5rem 1.25rem;
+  background: var(--plum);
+  color: var(--rose);
+  border-top: 1px solid rgba(240, 211, 219, 0.25);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+footer p {
+  margin: 0;
+}
+
+/* ---------- Larger screens ---------- */
+
+@media (min-width: 48rem) {
+  main section {
+    padding: 5rem 2rem;
+  }
+
+  #contact {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .button {
+    transition: none;
+  }
+}
